@@ -867,7 +867,15 @@ function renderProjects(){
         <p>${t(p.k+"p")}</p>
         <span class="proj-more">${t("view")} <svg class="arrow"><use href="#i-arrow"/></svg></span>
       </div>
-    </button>`).join("");
+    </button>`).join("") + `
+    <a class="proj reveal" data-cat="web" href="projects/bistro-nova/" aria-label="${lang==="ar"?"افتح نموذج مطعم بيسترو نوفا":"Open Bistro Nova restaurant demo"}">
+      <div class="thumb" style="background:linear-gradient(135deg,#071d18,#176b4b 58%,#d5ad61)"><span class="tag">${lang==="ar"?"عرض مباشر":"Live demo"}</span><span style="font-size:3rem">🍽️</span></div>
+      <div class="proj-body">
+        <h3>${lang==="ar"?"Bistro Nova — مطعم تجريبي":"Bistro Nova Restaurant"}</h3>
+        <p>${lang==="ar"?"موقع مطعم تفاعلي بقائمة طعام وتصنيفات وطلب وحجز، باللغتين العربية والإنجليزية.":"A bilingual restaurant demo with an interactive menu, ordering and table booking."}</p>
+        <span class="proj-more">${lang==="ar"?"افتح الموقع":"Open website"} <svg class="arrow"><use href="#i-arrow"/></svg></span>
+      </div>
+    </a>`;
   applyFilter(currentFilter);
 }
 let currentFilter="all";
@@ -956,7 +964,7 @@ function openModal(i){
   modal.classList.add("open");document.body.style.overflow="hidden";$("#modalX").focus();
 }
 function closeModal(){modal.classList.remove("open");document.body.style.overflow="";if(lastFocus)lastFocus.focus()}
-$("#workGrid").addEventListener("click",e=>{const c=e.target.closest(".proj");if(c)openModal(+c.dataset.idx)});
+$("#workGrid").addEventListener("click",e=>{const c=e.target.closest(".proj");if(c && c.dataset.idx!==undefined)openModal(+c.dataset.idx)});
 $("#modalX").addEventListener("click",closeModal);
 modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))closeModal()});
